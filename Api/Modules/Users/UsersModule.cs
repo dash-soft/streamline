@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using OpenIddict.Server.AspNetCore;
 using Streamline.Api.Modules.Users.Data;
+using Streamline.Api.Modules.Users.Endpoints;
 using Streamline.Api.Modules.Users.Models;
 
 namespace Streamline.Api.Modules.Users;
@@ -69,11 +70,15 @@ public static class UsersModule
                 opts.UseAspNetCore();
             });
 
+        services.AddHostedService<OpenIddictClientSeeder>();
+
         return services;
     }
 
     public static IEndpointRouteBuilder MapUsersEndpoints(this IEndpointRouteBuilder app)
     {
+        RegisterEndpoint.Map(app);
+
         app.MapMethods("/connect/logout", [HttpMethods.Get, HttpMethods.Post], () =>
             Results.SignOut(authenticationSchemes: [OpenIddictServerAspNetCoreDefaults.AuthenticationScheme]));
 
