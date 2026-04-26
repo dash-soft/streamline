@@ -1,0 +1,8 @@
+﻿/Streamline/obj/
+/*/bin
+/*/obj
+/*/config
+.idea
+.vs
+.vscode
+.DS_STORE
