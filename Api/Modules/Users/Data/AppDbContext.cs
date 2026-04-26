@@ -7,7 +7,7 @@ namespace Streamline.Api.Modules.Users.Data;
 
 public sealed class AppDbContext : IdentityDbContext<AppUser, IdentityRole<Guid>, Guid>
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+    public AppDbContext(DbContextOptions<AppDbContext> opts) : base(opts)
     {
     }
 
@@ -15,12 +15,14 @@ public sealed class AppDbContext : IdentityDbContext<AppUser, IdentityRole<Guid>
     {
         base.OnModelCreating(builder);
 
+        // Note: touching this results in having a really bad time.
+        builder.UseOpenIddict<Guid>();
+        
         builder.Entity<AppUser>(entity =>
         {
-            entity.Property(u => u.DisplayName) .HasMaxLength(100) .IsRequired();
+            entity.Property(u => u.DisplayName).HasMaxLength(100).IsRequired();
             entity.Property(u => u.Bio).HasMaxLength(500);
             entity.Property(u => u.AvatarUrl).HasMaxLength(2048);
         });
     }
 }
-

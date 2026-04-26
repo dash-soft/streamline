@@ -1,6 +1,5 @@
 using Scalar.Aspire;
 
-
 var builder = DistributedApplication.CreateBuilder(args);
 
 
