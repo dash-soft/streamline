@@ -1,3 +1,10 @@
 <Solution>
+  <Folder Name="/Api/">
+    <File Path="Api/http-client.env.json" />
+    <Project Path="Api/Streamline.Api.csproj" />
+  </Folder>
+  <Folder Name="/ServiceDefaults/">
+    <Project Path="ServiceDefaults/Streamline.ServiceDefaults.csproj" />
+  </Folder>
   <Project Path="Streamline/Streamline.csproj" />
 </Solution>
