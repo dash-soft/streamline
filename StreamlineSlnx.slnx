@@ -1,6 +1,5 @@
 <Solution>
   <Folder Name="/Api/">
-    <File Path="Api/http-client.env.json" />
     <Project Path="Api/Streamline.Api.csproj" />
   </Folder>
   <Folder Name="/ServiceDefaults/">

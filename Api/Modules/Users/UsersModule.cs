@@ -22,7 +22,18 @@ public static class UsersModule
             })
             .AddRoles<IdentityRole<Guid>>()
             .AddEntityFrameworkStores<AppDbContext>()
-            .AddDefaultTokenProviders();
+            .AddDefaultTokenProviders()
+            .AddSignInManager();
+
+        services.AddAuthentication(IdentityConstants.ApplicationScheme)
+            .AddCookie(IdentityConstants.ApplicationScheme, opts =>
+            {
+                opts.LoginPath = "/Account/Login";
+            })
+            .AddCookie(IdentityConstants.ExternalScheme)
+            .AddCookie(IdentityConstants.TwoFactorUserIdScheme);
+
+        services.AddRazorPages();
 
         services.AddOpenIddict()
             .AddCore(opts =>
@@ -78,6 +89,7 @@ public static class UsersModule
     public static IEndpointRouteBuilder MapUsersEndpoints(this IEndpointRouteBuilder app)
     {
         RegisterEndpoint.Map(app);
+        AuthorizeEndpoint.Map(app);
 
         app.MapMethods("/connect/logout", [HttpMethods.Get, HttpMethods.Post], () =>
             Results.SignOut(authenticationSchemes: [OpenIddictServerAspNetCoreDefaults.AuthenticationScheme]));

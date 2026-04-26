@@ -19,6 +19,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapDefaultEndpoints();
+app.MapRazorPages();
 app.MapUsersEndpoints();
 
 if (app.Environment.IsDevelopment())
